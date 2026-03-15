@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunflower Journey | Arts & Creativity</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg-card: #13131a;
+  --fg: #f0f0f5;
+  --muted: #8888a0;
+  --accent: #ffe600;
+  --accent-glow: rgba(255, 230, 0, 0.4);
+  --hot: #ff2d6a;
+  --hot-glow: rgba(255, 45, 106, 0.4);
+  --neon-green: #00ff9d;
+  --neon-blue: #00d4ff;
+  --border: #2a2a3a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Thrilling Background */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(255,230,0,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,230,0,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+}
+
+.bg-glow {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  animation: pulseGlow 10s infinite alternate;
+}
+
+.bg-glow-1 {
+  top: -200px;
+  right: -100px;
+  background: var(--hot);
+}
+
+.bg-glow-2 {
+  bottom: -200px;
+  left: -100px;
+  background: var(--accent);
+  animation-delay: -5s;
+}
+
+.bg-glow-3 {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  height: 400px;
+  background: var(--neon-blue);
+  opacity: 0.2;
+  animation-delay: -3s;
+}
+
+@keyframes pulseGlow {
+  0% { transform: scale(1); opacity: 0.4; }
+  100% { transform: scale(1.2); opacity: 0.6; }
+}
+
+/* Login Page */
+#loginPage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+  z-index: 10;
+}
+
+.login-card {
+  background: rgba(19, 19, 26, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 48px 40px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255, 230, 0, 0.1),
+    0 20px 50px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.login-card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 20%;
+  right: 20%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--hot), transparent);
+  border-radius: 3px;
+}
+
+.login-logo {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 24px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--hot) 100%);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 8px 32px var(--accent-glow),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  animation: logoFloat 4s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+
+.login-logo svg {
+  width: 44px;
+  height: 44px;
+  color: var(--bg);
+}
+
+.input-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 16px 20px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  font-size: 16px;
+  font-family: inherit;
+  background: var(--bg);
+  color: var(--fg);
+  transition: all 0.3s ease;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-glow), 0 0 20px var(--accent-glow);
+}
+
+.input-field::placeholder {
+  color: var(--muted);
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 18px 24px;
+  background: linear-gradient(135deg, var(--accent) 0%, #ffaa00 100%);
+  color: var(--bg);
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'Syne', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 30px var(--accent-glow);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-primary:focus-visible {
+  outline: 3px solid var(--hot);
+  outline-offset: 2px;
+}
+
+.error-message {
+  color: var(--hot);
+  font-size: 14px;
+  margin-top: 20px;
+  padding: 14px;
+  background: rgba(255, 45, 106, 0.1);
+  border: 1px solid rgba(255, 45, 106, 0.3);
+  border-radius: 10px;
+  display: none;
+}
+
+.error-message.show {
+  display: block;
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+/* Main Site */
+#mainSite {
+  display: none;
+  position: relative;
+  z-index: 10;
+}
+
+/* Navigation */
+.nav {
+  position: sticky;
+  top: 0;
+  background: rgba(10, 10, 15, 0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+  padding: 0 20px;
+}
+
+.nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--fg);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+}
+
+.nav-logo svg {
+  width: 32px;
+  height: 32px;
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link {
+  padding: 12px 20px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: var(--fg);
+  background: rgba(255, 230, 0, 0.1);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.nav-link:hover::after {
+  width: calc(100% - 40px);
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn-logout {
+  padding: 12px 24px;
+  background: transparent;
+  color: var(--hot);
+  border: 2px solid var(--hot);
+  border-radius: 8px;
+  font-weight: 700;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-logout:hover {
+  background: var(--hot);
+  color: var(--bg);
+  box-shadow: 0 0 20px var(--hot-glow);
+}
+
+.btn-logout:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 20px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 900px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: rgba(0, 255, 157, 0.1);
+  border: 1px solid rgba(0, 255, 157, 0.3);
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--neon-green);
+  margin-bottom: 32px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero-title {
+  font-size: clamp(48px, 10vw, 100px);
+  line-height: 1;
+  color: var(--fg);
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+
+.hero-title-accent {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--hot) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: clamp(16px, 2.5vw, 20px);
+  color: var(--muted);
+  max-width: 600px;
+  margin: 0 auto 48px;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 36px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: 'Syne', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-hero-primary {
+  background: linear-gradient(135deg, var(--accent) 0%, #ffaa00 100%);
+  color: var(--bg);
+  border: none;
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+.btn-hero-primary:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 10px 40px var(--accent-glow);
+}
+
+.btn-hero-secondary {
+  background: transparent;
+  color: var(--fg);
+  border: 2px solid var(--border);
+}
+
+.btn-hero-secondary:hover {
+  border-color: var(--hot);
+  color: var(--hot);
+  box-shadow: 0 0 20px var(--hot-glow);
+}
+
+.btn-hero:focus-visible {
+  outline: 3px solid var(--neon-green);
+  outline-offset: 2px;
+}
+
+/* Sections */
+.section {
+  padding: 120px 20px;
+  position: relative;
+  z-index: 5;
+}
+
+.section-alt {
+  background: linear-gradient(180deg, transparent, rgba(19, 19, 26, 0.5), transparent);
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.section-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--accent);
+  margin-bottom: 16px;
+  padding: 8px 16px;
+  background: rgba(255, 230, 0, 0.1);
+  border-radius: 4px;
+}
+
+.section-title {
+  font-size: clamp(36px, 6vw, 64px);
+  color: var(--fg);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.section-desc {
+  font-size: 18px;
+  color: var(--muted);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* About */
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .about-content {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.about-text p {
+  font-size: 18px;
+  color: var(--muted);
+  margin-bottom: 24px;
+  line-height: 1.9;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.stat-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
+
+.stat-number {
+  font-family: 'Syne', sans-serif;
+  font-size: 40px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent), var(--hot));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 8px;
+}
+
+.about-visual {
+  position: relative;
+}
+
+.about-image-container {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  background: linear-gradient(135deg, var(--hot) 0%, var(--accent) 50%, var(--neon-green) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 60px rgba(255, 45, 106, 0.3);
+}
+
+.about-placeholder {
+  text-align: center;
+  color: var(--bg);
+  padding: 40px;
+}
+
+.about-placeholder svg {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 16px;
+}
+
+.about-decoration {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border: 2px solid var(--accent);
+  border-radius: 24px;
+  bottom: -30px;
+  right: -30px;
+  z-index: -1;
+  opacity: 0.3;
+}
+
+.about-decoration-2 {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border: 2px solid var(--hot);
+  border-radius: 20px;
+  top: -20px;
+  left: -20px;
+  z-index: -1;
+  opacity: 0.3;
+}
+
+/* Learning Cards */
+.learning-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.learning-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 40px;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.learning-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 230, 0, 0.05) 0%, rgba(255, 45, 106, 0.05) 100%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.learning-card:hover {
+  transform: translateY(-12px);
+  border-color: var(--accent);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.5),
+    0 0 30px var(--accent-glow);
+}
+
+.learning-card:hover::before {
+  opacity: 1;
+}
+
+.card-icon {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--hot) 100%);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 20px var(--accent-glow);
+}
+
+.card-icon svg {
+  width: 32px;
+  height: 32px;
+  color: var(--bg);
+}
+
+.learning-card h3 {
+  font-size: 24px;
+  color: var(--fg);
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.learning-card p {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.8;
+  position: relative;
+  z-index: 1;
+}
+
+/* Admin Panel */
+.admin-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 40px;
+  margin-bottom: 60px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.admin-panel h3 {
+  font-size: 24px;
+  color: var(--fg);
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-transform: uppercase;
+}
+
+.admin-panel h3 svg {
+  width: 24px;
+  height: 24px;
+  color: var(--neon-green);
+}
+
+.admin-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .admin-form {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.admin-form .input-field {
+  background: var(--bg);
+  border-color: var(--border);
+}
+
+.admin-form .input-field:focus {
+  border-color: var(--neon-green);
+  box-shadow: 0 0 0 4px rgba(0, 255, 157, 0.2);
+}
+
+.file-input-wrapper {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+.file-input-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 24px;
+  background: var(--bg);
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.file-input-label:hover {
+  border-color: var(--neon-blue);
+  color: var(--neon-blue);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+}
+
+.file-input {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.btn-upload {
+  padding: 16px 32px;
+  background: linear-gradient(135deg, var(--neon-green) 0%, var(--neon-blue) 100%);
+  color: var(--bg);
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Syne', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-upload:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 255, 157, 0.4);
+}
+
+.btn-upload:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Gallery */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.gallery-card {
+  background: var(--bg-card);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gallery-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: var(--hot);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.5),
+    0 0 30px var(--hot-glow);
+}
+
+.gallery-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--hot) 50%, var(--neon-green) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.gallery-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, var(--bg-card));
+}
+
+.gallery-image svg {
+  width: 56px;
+  height: 56px;
+  color: rgba(10, 10, 15, 0.5);
+}
+
+.gallery-content {
+  padding: 24px;
+  position: relative;
+  margin-top: -40px;
+  z-index: 1;
+}
+
+.gallery-content h4 {
+  font-size: 20px;
+  color: var(--fg);
+  margin-bottom: 10px;
+}
+
+.gallery-content p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.gallery-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-card {
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: 'Syne', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-edit {
+  background: rgba(255, 230, 0, 0.1);
+  color: var(--accent);
+  border: 1px solid transparent;
+}
+
+.btn-edit:hover {
+  background: rgba(255, 230, 0, 0.2);
+  border-color: var(--accent);
+}
+
+.btn-delete {
+  background: rgba(255, 45, 106, 0.1);
+  color: var(--hot);
+  border: 1px solid transparent;
+}
+
+.btn-delete:hover {
+  background: rgba(255, 45, 106, 0.2);
+  border-color: var(--hot);
+}
+
+.btn-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Contact */
+.contact-content {
+  text-align: center;
+}
+
+.contact-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 40px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  font-size: 18px;
+  color: var(--fg);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.contact-email:hover {
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+  transform: translateY(-4px);
+}
+
+.contact-email svg {
+  width: 28px;
+  height: 28px;
+  color: var(--neon-blue);
+}
+
+/* Footer */
+.footer {
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.footer-content {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Syne', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--fg);
+  margin-bottom: 20px;
+}
+
+.footer-logo svg {
+  width: 32px;
+  height: 32px;
+  color: var(--accent);
+}
+
+.footer p {
+  font-size: 14px;
+  opacity: 0.6;
+}
+
+/* Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* Mobile menu */
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  color: var(--fg);
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  .nav-links.active {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(10, 10, 15, 0.98);
+    backdrop-filter: blur(20px);
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+    gap: 8px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn-hero {
+    width: 100%;
+    max-width: 300px;
+    justify-content: center;
+  }
+
+  .about-stats {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Effects -->
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+<div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+<div class="bg-glow bg-glow-3" aria-hidden="true"></div>
+
+<!-- Login Page -->
+<div id="loginPage" role="main">
+<div class="login-card">
+  <div class="login-logo" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <circle cx="12" cy="12" r="5"/>
+      <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+    </svg>
+  </div>
+  <h1 style="font-size: 28px; color: var(--fg); margin-bottom: 8px;">SUNFLOWER JOURNEY</h1>
+  <p style="color: var(--muted); margin-bottom: 36px; font-size: 14px; text-transform: uppercase; letter-spacing: 2px;">Admin Dashboard</p>
+
+  <div class="input-group">
+    <label for="username">Username</label>
+    <input type="text" id="username" class="input-field" placeholder="Enter your username" autocomplete="username">
+  </div>
+
+  <div class="input-group">
+    <label for="password">Password</label>
+    <input type="password" id="password" class="input-field" placeholder="Enter your password" autocomplete="current-password">
+  </div>
+
+  <button class="btn-primary" onclick="login()" style="margin-top: 12px;">
+    Access Dashboard
+  </button>
+
+  <p id="loginStatus" class="error-message" role="alert"></p>
+</div>
+</div>
+
+<!-- Main Site -->
+<div id="mainSite" role="main">
+
+<!-- Navigation -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="5"/>
+        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+      </svg>
+      Sunflower
+    </a>
+
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#learning" class="nav-link">Learning</a>
+      <a href="#gallery" class="nav-link">Gallery</a>
+      <a href="#contact" class="nav-link">Contact</a>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="hero-content">
+    <span class="hero-badge reveal">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+      </svg>
+      Arts & Creativity Program
+    </span>
+    <h1 class="hero-title reveal reveal-delay-1">
+      Nurturing <span class="hero-title-accent">Talent</span><br>Through Arts
+    </h1>
+    <p class="hero-subtitle reveal reveal-delay-2">
+      Empowering children through arts, dance, education, and community engagement. Breaking barriers while nurturing creativity.
+    </p>
+    <div class="hero-actions reveal reveal-delay-3">
+      <button class="btn-hero btn-hero-primary" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+        View Gallery
+      </button>
+      <a href="#about" class="btn-hero btn-hero-secondary">
+        Learn More
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- About Section -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-content">
+      <div class="about-text">
+        <span class="section-label reveal">Our Mission</span>
+        <h2 class="section-title reveal reveal-delay-1">Building Brighter Futures</h2>
+        <p class="reveal reveal-delay-2">Sunflower Journey empowers children through arts, dance, education and community engagement. We believe every child deserves the opportunity to express themselves creatively.</p>
+        <p class="reveal reveal-delay-3">Our programs break social and cultural barriers while nurturing young minds, fostering confidence, teamwork, and critical thinking skills that last a lifetime.</p>
+
+        <div class="about-stats reveal reveal-delay-4">
+          <div class="stat-item">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">Children Reached</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Workshops Held</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">12</div>
+            <div class="stat-label">Art Programs</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Passion Driven</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual reveal reveal-delay-2">
+        <div class="about-image-container">
+          <div class="about-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="5"/>
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+            </svg>
+            <p style="font-size: 20px; font-weight: 700; font-family: 'Syne', sans-serif; text-transform: uppercase; letter-spacing: 2px;">Arts & Dance</p>
+          </div>
+        </div>
+        <div class="about-decoration" aria-hidden="true"></div>
+        <div class="about-decoration-2" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Learning Section -->
+<section id="learning" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label reveal">What We Offer</span>
+      <h2 class="section-title reveal reveal-delay-1">Creativity & Learning</h2>
+      <p class="section-desc reveal reveal-delay-2">Comprehensive programs designed to inspire, educate, and empower.</p>
+    </div>
+
+    <div class="learning-grid">
+      <div class="learning-card reveal">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+            <path d="M2 2l7.586 7.586"/>
+            <circle cx="11" cy="11" r="2"/>
+          </svg>
+        </div>
+        <h3>Creative Arts</h3>
+        <p>Painting, drawing, and crafts to inspire imagination and self-expression. Children explore various mediums and techniques.</p>
+      </div>
+
+      <div class="learning-card reveal reveal-delay-1">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+        </div>
+        <h3>Dance & Movement</h3>
+        <p>Cultural dance and movement classes building confidence, coordination, and teamwork through rhythmic expression.</p>
+      </div>
+
+      <div class="learning-card reveal reveal-delay-2">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </div>
+        <h3>Learning Through Arts</h3>
+        <p>Combining education with arts to develop critical thinking, creativity, and academic skills in engaging ways.</p>
+      </div>
+
+      <div class="learning-card reveal reveal-delay-3">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <h3>Community Engagement</h3>
+        <p>Participation in exhibitions and events to connect with the community, building confidence and social skills.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+<section id="gallery" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label reveal">Our Work</span>
+      <h2 class="section-title reveal reveal-delay-1">Photo Gallery</h2>
+      <p class="section-desc reveal reveal-delay-2">Moments captured from our programs and events.</p>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="admin-panel reveal">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <line x1="12" y1="8" x2="12" y2="16"/>
+          <line x1="8" y1="12" x2="16" y2="12"/>
+        </svg>
+        Add New Photo
+      </h3>
+      <div class="admin-form">
+        <div class="input-group">
+          <label for="title">Photo Title</label>
+          <input type="text" id="title" class="input-field" placeholder="Enter a title">
+        </div>
+        <div class="input-group">
+          <label for="desc">Description</label>
+          <input type="text" id="desc" class="input-field" placeholder="Brief description">
+        </div>
+        <div class="input-group">
+          <label>Upload Image</label>
+          <div class="file-input-wrapper">
+            <label class="file-input-label" id="fileLabel">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              Choose a file...
+            </label>
+            <input type="file" id="imageUpload" class="file-input" accept="image/*" onchange="updateFileLabel(this)">
+          </div>
+        </div>
+        <div class="input-group" style="display: flex; align-items: flex-end;">
+          <button class="btn-upload" onclick="addPhoto()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            Upload Photo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-grid" id="galleryContainer"></div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label reveal">Get In Touch</span>
+      <h2 class="section-title reveal reveal-delay-1">Contact Us</h2>
+      <p class="section-desc reveal reveal-delay-2">Have questions? We'd love to hear from you.</p>
+    </div>
+
+    <div class="contact-content reveal reveal-delay-3">
+      <a href="mailto:hillarychacha255@gmail.com" class="contact-email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        hillarychacha255@gmail.com
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="5"/>
+        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+      </svg>
+      Sunflower Journey
+    </div>
+    <p>2024 Sunflower Journey. Arts Development Project.</p>
+  </div>
+</footer>
+
+</div>
+
+<script>
+// Initialize variables first
+var defaultPhotos = [
+  {title: "Dance Fiesta", desc: "Children performing a lively cultural dance with vibrant costumes and joyful expressions.",img:"assets/img/WhatsApp Image 2026-03-02 at 2.01.44 PM.jpeg"},
+  {title: "Creative Workshop", desc: "Art and craft session full of colors, exploring various artistic techniques.",img:"assets/img/WhatsApp Image 2026-03-02 at 2.02.45 PM(2).jpeg"},
+  {title: "Stage Performance", desc: "Students showcasing their talents in our annual performance showcase.",img:"assets/img/WhatsApp Image 2026-03-12 at 7.21.18 AM.jpeg"},
+  {title: "Painting Fun", desc: "Kids enjoying an immersive painting session, expressing their creativity.",img:"assets/img/WhatsApp Image 2026-03-02 at 2.02.44 PM.jpeg"},
+  {title: "Community Celebration", desc: "Festival bringing together arts, performances, and community spirit.",img:"assets/img/WhatsApp Image 2026-03-12 at 7.21.18 AM(1).jpeg"},
+  {title: "Music & Rhythm", desc: "Live dance performance on stage.",img:"assets/img/WhatsApp Image 2026-03-12 at 7.21.19 AM(2).jpeg"},
+  {title: "coming together as a team",desc: "where bond is created!!.",img:"assets/img/WhatsApp Image 2026-03-02 at 2.02.45 PM.jpeg"}
+];
+
+// DOM ready handler
+document.addEventListener('DOMContentLoaded', function() {
+  initRevealAnimations();
+});
+
+// Login function
+function login() {
+  var u = document.getElementById("username").value;
+  var p = document.getElementById("password").value;
+  var statusEl = document.getElementById("loginStatus");
+
+  if (u === "admin" && p === "1234") {
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("mainSite").style.display = "block";
+    loadGallery();
+    setTimeout(initRevealAnimations, 100);
+  } else {
+    statusEl.textContent = "Invalid username or password. Please try again.";
+    statusEl.classList.add("show");
+  }
+}
+
+// Logout function
+function logout() {
+  document.getElementById("mainSite").style.display = "none";
+  document.getElementById("loginPage").style.display = "flex";
+  document.getElementById("username").value = "";
+  document.getElementById("password").value = "";
+  document.getElementById("loginStatus").classList.remove("show");
+}
+
+// Mobile menu toggle
+function toggleMobileMenu() {
+  var navLinks = document.getElementById("navLinks");
+  navLinks.classList.toggle("active");
+}
+
+// Update file label
+function updateFileLabel(input) {
+  var label = document.getElementById("fileLabel");
+  if (input.files && input.files[0]) {
+    label.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> ' + input.files[0].name;
+  }
+}
+
+// Add photo function
+function addPhoto() {
+  var title = document.getElementById("title").value.trim();
+  var desc = document.getElementById("desc").value.trim();
+  var fileInput = document.getElementById("imageUpload");
+  var file = fileInput.files[0];
+
+  if (!title || !desc) {
+    alert("Please enter both title and description.");
+    return;
+  }
+
+  if (!file) {
+    alert("Please select an image file.");
+    return;
+  }
+
+  var reader = new FileReader();
+  reader.onload = function() {
+    var data = {
+      title: title,
+      desc: desc,
+      img: reader.result
+    };
+
+    var photos = [];
+    try {
+      photos = JSON.parse(localStorage.getItem("photos")) || [];
+    } catch (e) {
+      photos = [];
+    }
+
+    photos.push(data);
+    localStorage.setItem("photos", JSON.stringify(photos));
+
+    document.getElementById("title").value = "";
+    document.getElementById("desc").value = "";
+    document.getElementById("imageUpload").value = "";
+    document.getElementById("fileLabel").innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Choose a file...';
+
+    loadGallery();
+  };
+  reader.readAsDataURL(file);
+}
+
+// Delete photo function
+function deletePhoto(index) {
+  var photos = [];
+  try {
+    photos = JSON.parse(localStorage.getItem("photos")) || [];
+  } catch (e) {
+    photos = [];
+  }
+
+  var actualIndex = index - defaultPhotos.length;
+  if (actualIndex < 0) {
+    alert("Default photos cannot be deleted.");
+    return;
+  }
+
+  if (confirm("Are you sure you want to delete this photo?")) {
+    photos.splice(actualIndex, 1);
+    localStorage.setItem("photos", JSON.stringify(photos));
+    loadGallery();
+  }
+}
+
+// Edit photo function
+function editPhoto(index) {
+  var photos = [];
+  try {
+    photos = JSON.parse(localStorage.getItem("photos")) || [];
+  } catch (e) {
+    photos = [];
+  }
+
+  var actualIndex = index - defaultPhotos.length;
+  if (actualIndex < 0) {
+    alert("Default photos cannot be edited.");
+    return;
+  }
+
+  var currentPhoto = photos[actualIndex];
+  var newTitle = prompt("Edit title:", currentPhoto.title);
+
+  if (newTitle !== null && newTitle.trim() !== "") {
+    var newDesc = prompt("Edit description:", currentPhoto.desc);
+    if (newDesc !== null) {
+      photos[actualIndex].title = newTitle.trim();
+      photos[actualIndex].desc = newDesc.trim();
+      localStorage.setItem("photos", JSON.stringify(photos));
+      loadGallery();
+    }
+  }
+}
+
+// Load gallery function
+function loadGallery() {
+  var container = document.getElementById("galleryContainer");
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  var photos = [];
+  try {
+    photos = JSON.parse(localStorage.getItem("photos")) || [];
+  } catch (e) {
+    photos = [];
+  }
+
+  var all = defaultPhotos.concat(photos);
+
+  all.forEach(function(p, index) {
+    var isDefault = index < defaultPhotos.length;
+    var cardHTML = '<div class="gallery-card">';
+
+    if (p.img) {
+      cardHTML += '<img src="' + p.img + '" alt="' + p.title + '" class="gallery-image" style="background: none;">';
+    } else {
+      cardHTML += '<div class="gallery-image" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div>';
+    }
+
+    cardHTML += '<div class="gallery-content">';
+    cardHTML += '<h4>' + escapeHtml(p.title) + '</h4>';
+    cardHTML += '<p>' + escapeHtml(p.desc) + '</p>';
+
+    if (!isDefault) {
+      cardHTML += '<div class="gallery-actions">';
+      cardHTML += '<button class="btn-card btn-edit" onclick="editPhoto(' + index + ')">';
+      cardHTML += '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Edit</button>';
+      cardHTML += '<button class="btn-card btn-delete" onclick="deletePhoto(' + index + ')">';
+      cardHTML += '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Delete</button>';
+      cardHTML += '</div>';
+    }
+
+    cardHTML += '</div></div>';
+    container.innerHTML += cardHTML;
+  });
+}
+
+// Escape HTML to prevent XSS
+function escapeHtml(text) {
+  var div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// Reveal animations with IntersectionObserver
+function initRevealAnimations() {
+  var revealElements = document.querySelectorAll('.reveal');
+
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    revealElements.forEach(function(el) {
+      observer.observe(el);
+    });
+  } else {
+    revealElements.forEach(function(el) {
+      el.classList.add('visible');
+    });
+  }
+}
+
+// Handle keyboard navigation for login
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && document.getElementById('loginPage').style.display !== 'none') {
+    var activeEl = document.activeElement;
+    if (activeEl.id === 'username' || activeEl.id === 'password') {
+      login();
+    }
+  }
+});
+</script>
+
+</body>
+</html>
